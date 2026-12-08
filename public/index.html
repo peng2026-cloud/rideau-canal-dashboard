@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rideau Canal Skateway Monitoring</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Rideau Canal Skateway Monitoring</h1>
+    <p class="subtitle">Live 5-minute aggregations from three ice sensors (IoT Hub → Stream Analytics → Cosmos DB)</p>
+  </header>
+
+  <main>
+    <section id="overall" class="overall" aria-live="polite">
+      <div>
+        <span class="label">Overall system status</span>
+        <span id="overall-status" class="badge">Loading</span>
+      </div>
+      <div class="meta">
+        <span id="counts"></span>
+        <span id="freshness"></span>
+        <span id="refresh">Next refresh in <b id="countdown">30</b> s</span>
+      </div>
+    </section>
+
+    <section id="cards" class="cards" aria-label="Locations"></section>
+
+    <section class="charts">
+      <figure>
+        <figcaption>Average ice thickness (cm), last hour</figcaption>
+        <canvas id="ice-chart"></canvas>
+      </figure>
+      <figure>
+        <figcaption>Average surface temperature (°C), last hour</figcaption>
+        <canvas id="temp-chart"></canvas>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    Safe: ice ≥ 30 cm and surface ≤ −2 °C; Caution: ice ≥ 25 cm and surface ≤ 0 °C; otherwise Unsafe.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

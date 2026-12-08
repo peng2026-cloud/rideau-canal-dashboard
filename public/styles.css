@@ -1,0 +1,86 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --safe: #15803d;
+  --caution: #b45309;
+  --unsafe: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, main, footer { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+body > header { padding-top: 1.5rem; }
+h1 { margin: 0; font-size: 1.8rem; }
+.subtitle { margin: 0.25rem 0 1rem; color: var(--muted); }
+
+.overall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.overall .label { font-weight: 600; margin-right: 0.75rem; }
+.overall .meta { display: flex; gap: 1.25rem; color: var(--muted); flex-wrap: wrap; }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: #64748b;
+}
+.badge.safe { background: var(--safe); }
+.badge.caution { background: var(--caution); }
+.badge.unsafe { background: var(--unsafe); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.card header { display: flex; justify-content: space-between; align-items: center; padding: 0; margin: 0; }
+.card h2 { margin: 0; font-size: 1.25rem; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; margin: 1rem 0 0.5rem; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; font-weight: 600; }
+.card small { color: var(--muted); font-weight: 400; }
+.card .window { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 1rem;
+}
+.charts figure {
+  margin: 0;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.charts figcaption { font-weight: 600; margin-bottom: 0.5rem; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding: 1.5rem; }
